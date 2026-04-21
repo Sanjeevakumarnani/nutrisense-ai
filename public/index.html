@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriSense AI — Smart Food &amp; Health Advisor</title>
+  <meta name="description" content="AI-powered nutrition analyser, meal planner, habit tracker, and health insights — built with Google Gemini.">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- DOMPurify (XSS sanitisation) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+
+  <!-- ════════════════ HEADER ════════════════ -->
+  <header class="header" role="banner">
+    <div class="header__inner">
+      <div class="header__brand">
+        <span class="header__logo" aria-hidden="true">🧠</span>
+        <div>
+          <h1 class="header__title">NutriSense <span class="accent">AI</span></h1>
+          <p class="header__sub">Smart Food &amp; Health Advisor</p>
+        </div>
+      </div>
+      <span class="header__badge">Powered by Gemini</span>
+    </div>
+  </header>
+
+  <!-- ════════════════ TAB NAV ════════════════ -->
+  <nav class="tabs" role="tablist" aria-label="Feature tabs">
+    <button class="tab tab--active" role="tab" id="tab-analyze" aria-controls="panel-analyze" aria-selected="true" data-tab="analyze">
+      <span class="tab__icon">🍽️</span><span class="tab__label">Food Analyzer</span>
+    </button>
+    <button class="tab" role="tab" id="tab-meals" aria-controls="panel-meals" aria-selected="false" data-tab="meals">
+      <span class="tab__icon">📋</span><span class="tab__label">Meal Planner</span>
+    </button>
+    <button class="tab" role="tab" id="tab-habits" aria-controls="panel-habits" aria-selected="false" data-tab="habits">
+      <span class="tab__icon">📊</span><span class="tab__label">Habit Tracker</span>
+    </button>
+    <button class="tab" role="tab" id="tab-checkup" aria-controls="panel-checkup" aria-selected="false" data-tab="checkup">
+      <span class="tab__icon">💊</span><span class="tab__label">Health Check</span>
+    </button>
+  </nav>
+
+  <!-- ════════════════ PANELS ════════════════ -->
+  <main class="main" id="main-content">
+
+    <!-- ─── PANEL 1: Food Analyzer ─── -->
+    <section class="panel panel--active" id="panel-analyze" role="tabpanel" aria-labelledby="tab-analyze">
+      <div class="card">
+        <h2 class="card__title">Smart Food Analyzer</h2>
+        <p class="card__desc">Enter a food or describe your meal — get instant nutrition insights.</p>
+        <form id="form-analyze" class="form">
+          <label for="input-food" class="sr-only">Food name or meal description</label>
+          <input id="input-food" class="input" type="text" placeholder="e.g. 2 rotis with dal and salad" aria-label="Food name or meal description" maxlength="2000" required>
+          <button type="submit" class="btn btn--primary" id="btn-analyze" aria-label="Analyse food">Analyse</button>
+        </form>
+        <div class="result" id="result-analyze" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ─── PANEL 2: Meal Planner ─── -->
+    <section class="panel" id="panel-meals" role="tabpanel" aria-labelledby="tab-meals" hidden>
+      <div class="card">
+        <h2 class="card__title">Personalised Meal Planner</h2>
+        <p class="card__desc">Tell us your preferences — get 3 tailored meal suggestions.</p>
+        <form id="form-meals" class="form form--grid">
+          <div class="field">
+            <label for="input-goal" class="label">Health Goal</label>
+            <select id="input-goal" class="select" aria-label="Select health goal" required>
+              <option value="">Choose…</option>
+              <option value="weight loss">Weight Loss</option>
+              <option value="muscle gain">Muscle Gain</option>
+              <option value="balanced nutrition">Balanced Nutrition</option>
+              <option value="energy boost">Energy Boost</option>
+              <option value="heart health">Heart Health</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="input-budget" class="label">Budget (₹)</label>
+            <input id="input-budget" class="input" type="number" min="50" max="5000" placeholder="e.g. 200" aria-label="Budget in rupees" required>
+          </div>
+          <div class="field">
+            <label for="input-diet" class="label">Diet Preference</label>
+            <select id="input-diet" class="select" aria-label="Select diet preference" required>
+              <option value="">Choose…</option>
+              <option value="veg">Vegetarian</option>
+              <option value="non-veg">Non-Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="any">Any</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="input-location" class="label">Eating At</label>
+            <select id="input-location" class="select" aria-label="Select eating location" required>
+              <option value="">Choose…</option>
+              <option value="home">Home</option>
+              <option value="canteen">Canteen</option>
+              <option value="restaurant">Restaurant</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="btn-meals" aria-label="Get meal suggestions">Get Suggestions</button>
+        </form>
+        <div class="result" id="result-meals" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ─── PANEL 3: Habit Tracker ─── -->
+    <section class="panel" id="panel-habits" role="tabpanel" aria-labelledby="tab-habits" hidden>
+      <div class="card">
+        <h2 class="card__title">7-Day Habit Tracker</h2>
+        <p class="card__desc">Track your healthy eating streak — tap to mark today as done!</p>
+
+        <div class="streak" id="streak-display" aria-label="Streak progress">
+          <div class="streak__bar">
+            <div class="streak__fill" id="streak-fill" style="width:0%"></div>
+          </div>
+          <p class="streak__label" id="streak-label">0 / 7 days</p>
+        </div>
+
+        <div class="days" id="days-grid" aria-label="Daily tracking grid">
+          <!-- JS inserts 7 day buttons here -->
+        </div>
+
+        <button class="btn btn--secondary" id="btn-nudge" aria-label="Get daily motivation">Get Today's Nudge 🌟</button>
+        <div class="result" id="result-nudge" aria-live="polite"></div>
+
+        <button class="btn btn--ghost" id="btn-reset-streak" aria-label="Reset streak">Reset Streak</button>
+      </div>
+    </section>
+
+    <!-- ─── PANEL 4: Health Check ─── -->
+    <section class="panel" id="panel-checkup" role="tabpanel" aria-labelledby="tab-checkup" hidden>
+      <div class="card">
+        <h2 class="card__title">Quick Health Check</h2>
+        <p class="card__desc">Answer 3 questions for a personalised health insight.</p>
+        <form id="form-checkup" class="form form--grid">
+          <div class="field">
+            <label for="input-age" class="label">Age</label>
+            <input id="input-age" class="input" type="number" min="5" max="120" placeholder="e.g. 25" aria-label="Your age" required>
+          </div>
+          <div class="field">
+            <label for="input-activity" class="label">Activity Level</label>
+            <select id="input-activity" class="select" aria-label="Select activity level" required>
+              <option value="">Choose…</option>
+              <option value="sedentary">Sedentary (desk job)</option>
+              <option value="moderate">Moderate (some exercise)</option>
+              <option value="active">Active (daily exercise)</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="input-meal" class="label">What did you last eat?</label>
+            <input id="input-meal" class="input" type="text" placeholder="e.g. rice, chicken curry, and curd" aria-label="Describe your last meal" maxlength="500" required>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="btn-checkup" aria-label="Get health insight">Get Insight</button>
+        </form>
+        <div class="result" id="result-checkup" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ─── Shared loading overlay ─── -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__spinner"></div>
+      <p class="loader__text">Analysing with Gemini…</p>
+    </div>
+  </main>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <p>Built with <a href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer" aria-label="Google Gemini API">Gemini API</a> · Deployed on <a href="https://cloud.google.com/run" target="_blank" rel="noopener noreferrer" aria-label="Google Cloud Run">Cloud Run</a></p>
+    <p class="footer__note">For informational purposes only — not medical advice.</p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
